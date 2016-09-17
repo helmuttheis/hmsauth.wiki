@@ -2,21 +2,21 @@
 
 If you want to access a server with authentication, for example `NTLM`, you can do so with the `HttpClient` from `System.Net.Http`.
 
+```ruby
+NetworkCredential netCred = new NetworkCredential(this.userName, this.password);
 
-	NetworkCredential netCred = new NetworkCredential(this.userName, this.password);
-
-    using (var handler = new HttpClientHandler() { AllowAutoRedirect = false })
-    using (var client = new HttpClient( handler))
-    {
-		handler.Credentials = netCred;
-    	var request = new HttpRequestMessage(HttpMethod.Get,useUrl);
-		request.Headers.Add("Connection", "keep-alive");
-        HttpResponseMessage response = await client.SendAsync(request); 
-	}
-
+using (var handler = new HttpClientHandler() { AllowAutoRedirect = false })
+using (var client = new HttpClient( handler))
+{
+	handler.Credentials = netCred;
+	var request = new HttpRequestMessage(HttpMethod.Get,useUrl);
+	request.Headers.Add("Connection", "keep-alive");
+    HttpResponseMessage response = await client.SendAsync(request); 
+}
+```
 
 
-#### I am aware that the using blocks are not always the best solution, but currently its the way we do it. ####
+#### I am aware that the using blocks is not always the best solution, but currently its the way we do it. ####
 
 There are three important points to have in mind:
 
