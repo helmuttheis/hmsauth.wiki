@@ -16,16 +16,26 @@ using (var client = new HttpClient( handler))
 ```
 
 
+<<<<<<< HEAD
+----------
+
+**I am aware that the `using` blocks are not always the best solution, but currently its the way we do it.**
+
+----------
+=======
 #### I am aware that the using blocks is not always the best solution, but currently its the way we do it. ####
+>>>>>>> origin/master
 
 There are three important points to have in mind:
 
 1. Make sure that you use `NetworkCredential` and not `CredentialCache`.
-	- This guaranties that the HttpClient does the handshaking.
+	- This guaranties that the `HttpClient` does the handshaking.
 2. Set `AllowAutoRedirect` to   `false`.
 	- This guaranties that you are not redirected to the Login page.
 3. Set the `Connection` header to `keep-alive`.
 	- This maybe required for the handshaking.
+4. Always use the three classes `HttpClientHandler`, `HttpClient` and `HttpRequestMessage`.
+	- This makes the later fine tuning of the requests much easier. 
 
 
 
@@ -42,4 +52,4 @@ On Windows Phone 8.1 there maybe the error:
 
 This forces you to switch over to `Windows.Web.Http.HttpClient`. But this can not be done in portable library.
 
-
+See [Using HMS.Auth.Net.Client](Using-HMSClient) for a possible solution.
