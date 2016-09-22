@@ -1,5 +1,7 @@
 ## Using HMS.Auth.Net.Client
 
+**This is a utility class for HMS.Auth. See the remark at the end for details.**
+
 If you only want to read data (`HttpMethod.Get`) you may use `System.Net.Http.HttpClient`. This will work on all platforms, but not on WindowsPhone.
 
 But if you need `HttpMethod.Put` or `HttpMethod.Post` on UWP as well, you will run into the bug described in 
@@ -15,11 +17,11 @@ This forces you to switch over to `Windows.Web.Http.HttpClient`. But this is not
 
 One solution for this problem is to write a wrapper, that performs the following steps:
 
-1.	convert a System.NET request to a Windows.NET request
-2.	execute the Windows.Net request
-3.	convert the Windows.Net response to a System.Net response
+1.	convert a `System.NET.Http` request to a `Windows.Web.Http` request
+2.	execute the `Windows.Web.Http` request
+3.	convert the `Windows.Web.Http` response to a `System.Net.Http` response
 
-This is what the class HMS.Auth.Net.Client does. It just implements one function:
+This is what the class `HMS.Auth.Net.Client` does. It just implements one function:
 
     public Task<System.Net.Http.HttpResponseMessage> SendAsyncX(
 												System.Net.Http.HttpRequestMessage request, 
@@ -57,3 +59,19 @@ or for UWP:
 
 
 In the portable class library you have to store the object and than you can call `SendAsyncX`.
+
+##Usage without HMS.Auth##
+The assembly references the interface `HMS.Auth.IHttpClient`. If you want to use it without `HMS.Auth`, you have to define the interface as follows:
+
+    using System.Net.Http;
+    using System.Threading.Tasks;
+
+    namespace HMS.Auth
+    {
+        public interface IHttpClient
+        {        
+            Task<HttpResponseMessage> SendAsyncX(HttpRequestMessage request, HttpClientHandler handler);
+        }
+    }
+
+ 
