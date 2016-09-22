@@ -16,15 +16,13 @@ using (var client = new HttpClient( handler))
 ```
 
 
-<<<<<<< HEAD
+
 ----------
 
 **I am aware that the `using` blocks are not always the best solution, but currently its the way we do it.**
 
 ----------
-=======
-#### I am aware that the using blocks is not always the best solution, but currently its the way we do it. ####
->>>>>>> origin/master
+
 
 There are three important points to have in mind:
 
@@ -41,15 +39,6 @@ There are three important points to have in mind:
 
 ###Problems on UWP and Windows Phone 8.1###
 
-If you only want to read data (`HttpMethod.Get`) this will work on all platforms.
-
-But if you need `HttpMethod.Put` or `HttpMethod.Post` on UWP as well, you will run into the bug described in 
-[Win10SDKToolsIssues](https://social.msdn.microsoft.com/Forums/en-US/9e137127-e0e5-4aec-a7a9-d66f5b84c70b/rtm-known-issue-systemnethttphttpclient-or-httpwebrequest-class-usage-in-a-uwp-app-throws-a?forum=Win10SDKToolsIssues "Win10SDKToolsIssues").
-
-On Windows Phone 8.1 there maybe the error:
-
-`The Connection header is empty.` 
-
-This forces you to switch over to `Windows.Web.Http.HttpClient`. But this can not be done in portable library.
+On UWP and Windows Phone 8.1 there are bugs in `System.Net.Http.HttpClient`. So you may be forced to use `Windows.Net.Http.HttpClient`, but this is not available for portable class libraries.
 
 See [Using HMS.Auth.Net.Client](Using-HMSClient) for a possible solution.
